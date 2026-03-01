@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Plus Jakarta Sans - Body font */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans-VariableFont_wght.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bricolage Grotesque - Display font */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-VariableFont_opsz,wght.woff2")
+    format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Deep navy dark theme */
+    --background: 0.11 0.04 265;
+    --foreground: 0.96 0.01 255;
+    --card: 0.15 0.05 265;
+    --card-foreground: 0.96 0.01 255;
+    --popover: 0.18 0.06 265;
+    --popover-foreground: 0.96 0.01 255;
+    --primary: 0.82 0.18 85;
+    --primary-foreground: 0.11 0.04 265;
+    --secondary: 0.19 0.07 265;
+    --secondary-foreground: 0.96 0.01 255;
+    --muted: 0.22 0.05 265;
+    --muted-foreground: 0.65 0.03 255;
+    --accent: 0.82 0.18 85;
+    --accent-foreground: 0.11 0.04 265;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.28 0.07 265;
+    --input: 0.22 0.06 265;
+    --ring: 0.82 0.18 85;
+    --chart-1: 0.82 0.18 85;
+    --chart-2: 0.6 0.12 184;
+    --chart-3: 0.7 0.15 265;
+    --chart-4: 0.75 0.19 84;
+    --chart-5: 0.65 0.2 30;
+    --sidebar: 0.13 0.05 265;
+    --sidebar-foreground: 0.96 0.01 255;
+    --sidebar-primary: 0.82 0.18 85;
+    --sidebar-primary-foreground: 0.11 0.04 265;
+    --sidebar-accent: 0.19 0.07 265;
+    --sidebar-accent-foreground: 0.96 0.01 255;
+    --sidebar-border: 0.28 0.07 265;
+    --sidebar-ring: 0.82 0.18 85;
+
+    /* Custom brand tokens */
+    --gold: 0.82 0.18 85;
+    --gold-dark: 0.7 0.16 78;
+    --navy-deep: 0.11 0.04 265;
+    --navy-card: 0.15 0.05 265;
+    --navy-elevated: 0.19 0.07 265;
+    --navy-border: 0.28 0.08 265;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Scroll reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+.reveal-delay-4 {
+  transition-delay: 0.4s;
+}
+
+/* Navbar transition */
+.navbar-transparent {
+  background: oklch(0.11 0.04 265 / 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar-solid {
+  background: oklch(0.11 0.04 265 / 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Gold text utility */
+.text-gold {
+  color: oklch(var(--gold));
+}
+
+.bg-gold {
+  background-color: oklch(var(--gold));
+}
+
+/* Service card hover */
+.service-card {
+  border-top: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  border-top-color: oklch(var(--gold));
+  transform: translateY(-6px);
+  box-shadow:
+    0 20px 40px oklch(0 0 0 / 0.4),
+    0 0 20px oklch(var(--gold) / 0.08);
+}
+
+/* Why-us tile hover */
+.feature-tile {
+  transition: all 0.3s ease;
+}
+
+.feature-tile:hover {
+  box-shadow:
+    0 0 0 1px oklch(var(--gold) / 0.35),
+    0 8px 24px oklch(0 0 0 / 0.3);
+  transform: translateY(-3px);
+}
+
+/* WhatsApp button */
+.whatsapp-btn {
+  background-color: #25d366;
+  transition: all 0.25s ease;
+}
+
+.whatsapp-btn:hover {
+  background-color: #1da851;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+}
+
+/* CTA button */
+.cta-btn {
+  border: 2px solid oklch(var(--gold));
+  color: oklch(var(--gold));
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.cta-btn:hover {
+  background: oklch(var(--gold));
+  color: oklch(var(--navy-deep));
+  box-shadow: 0 8px 24px oklch(var(--gold) / 0.3);
+}
+
+/* Section title underline */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: oklch(var(--gold));
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease;
+}
